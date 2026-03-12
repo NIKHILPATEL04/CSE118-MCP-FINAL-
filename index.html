@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/icons/mushroom.png" />
+    <title>PEWTER - Procedural Environment Builder</title>
+  </head>
+  <body>
+    <header id="app-header">
+      <div class="header-left">
+        <span class="logo">🏘️</span>
+        <h1>PEWTER</h1>
+        <span class="tagline"
+          >Procedural Environment With Tile-based Editing & Rendering</span
+        >
+      </div>
+      <div class="header-right">
+        <button id="saveMap" class="header-btn">💾 Save</button>
+        <button id="loadMap" class="header-btn">📂 Load</button>
+      </div>
+    </header>
+
+    <main id="app-container">
+      <section id="map-area">
+        <div id="map-toolbar">
+          <button id="all-selection" title="Select entire map">
+            ⬚ Select All
+          </button>
+          <button id="clear-selection" title="Clear current selection">
+            ✕ Clear Selection
+          </button>
+          <button
+            id="clear-selected-tiles"
+            class="danger"
+            title="Erase tiles in selection"
+          >
+            🗑 Clear Tiles
+          </button>
+        </div>
+        <div id="map"></div>
+        <div id="coord-display">Global: (-, -)</div>
+      </section>
+
+      <aside id="right-panel">
+        <div id="panel-tabs">
+          <button
+            type="button"
+            class="panel-tab active"
+            data-tab="ai"
+            id="tab-ai"
+          >
+            🤖 AI Assistant
+          </button>
+          <button
+            type="button"
+            class="panel-tab"
+            data-tab="manual"
+            id="tab-manual"
+          >
+            🎨 Manual Edit
+          </button>
+        </div>
+
+        <div id="ai-panel" class="tab-content active">
+          <ul id="chat-history"></ul>
+          <form id="llm-chat-form" autocomplete="off">
+            <input
+              type="text"
+              id="llm-chat-input"
+              placeholder="Ask AI to build something..."
+            />
+            <button type="submit" id="llm-chat-submit">Send</button>
+          </form>
+        </div>
+
+        <div id="manual-panel" class="tab-content hidden">
+          <div id="tile-picker-inline">
+            <div id="selected-tile-preview">
+              <span>Click a tile to select it</span>
+            </div>
+
+            <details open>
+              <summary>Ground</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="0"
+                  title="Grass"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0000.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="1"
+                  title="Grass+"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0001.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="2"
+                  title="Flowers"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0002.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="39"
+                  title="Path"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0039.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="40"
+                  title="Path TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0040.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="41"
+                  title="Path BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0041.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="42"
+                  title="Path BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0042.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="43"
+                  title="Stone"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0043.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="12"
+                  title="Dirt TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0012.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="13"
+                  title="Dirt T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0013.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="14"
+                  title="Dirt TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0014.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="24"
+                  title="Dirt L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0024.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="25"
+                  title="Dirt"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0025.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="26"
+                  title="Dirt R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0026.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="36"
+                  title="Dirt BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0036.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="37"
+                  title="Dirt B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0037.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="38"
+                  title="Dirt BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0038.png" />
+                </button>
+              </div>
+            </details>
+
+            <details>
+              <summary>Trees & Plants</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="5"
+                  title="Bush"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0005.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="17"
+                  title="Plant"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0017.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="27"
+                  title="Sm Yellow"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0027.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="28"
+                  title="Sm Green"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0028.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="29"
+                  title="Mushroom"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0029.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="3"
+                  title="Yw Tree T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0003.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="15"
+                  title="Yw Tree B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0015.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="4"
+                  title="Gn Tree T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0004.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="16"
+                  title="Gn Tree B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0016.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="6"
+                  title="Forest TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0006.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="8"
+                  title="Forest TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0008.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="30"
+                  title="Forest BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0030.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="32"
+                  title="Forest BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0032.png" />
+                </button>
+              </div>
+            </details>
+
+            <details>
+              <summary>Fences</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="44"
+                  title="Fence TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0044.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="45"
+                  title="Fence T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0045.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="46"
+                  title="Fence TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0046.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="56"
+                  title="Fence L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0056.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="69"
+                  title="Gate"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0069.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="58"
+                  title="Fence R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0058.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="68"
+                  title="Fence BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0068.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="70"
+                  title="Fence BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0070.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="47"
+                  title="Post T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0047.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="59"
+                  title="Post M"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0059.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="71"
+                  title="Post B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0071.png" />
+                </button>
+              </div>
+            </details>
+
+            <details>
+              <summary>House - Red Roof</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="52"
+                  title="Roof TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0052.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="53"
+                  title="Roof T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0053.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="54"
+                  title="Roof TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0054.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="55"
+                  title="Chimney"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0055.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="64"
+                  title="Roof BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0064.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="65"
+                  title="Roof B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0065.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="66"
+                  title="Roof BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0066.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="67"
+                  title="Awning"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0067.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="76"
+                  title="Wall L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0076.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="77"
+                  title="Wall"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0077.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="79"
+                  title="Wall R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0079.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="88"
+                  title="Window"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0088.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="89"
+                  title="Door"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0089.png" />
+                </button>
+              </div>
+            </details>
+
+            <details>
+              <summary>House - Grey Roof</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="48"
+                  title="Roof TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0048.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="49"
+                  title="Roof T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0049.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="50"
+                  title="Roof TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0050.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="51"
+                  title="Chimney"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0051.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="60"
+                  title="Roof BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0060.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="61"
+                  title="Roof B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0061.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="62"
+                  title="Roof BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0062.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="63"
+                  title="Awning"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0063.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="72"
+                  title="Wall L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0072.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="73"
+                  title="Wall"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0073.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="75"
+                  title="Wall R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0075.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="84"
+                  title="Window"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0084.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="85"
+                  title="Door"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0085.png" />
+                </button>
+              </div>
+            </details>
+
+            <details>
+              <summary>Decor</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="57"
+                  title="Wheelbarrow"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0057.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="83"
+                  title="Wood Pile"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0083.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="92"
+                  title="Rock"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0092.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="93"
+                  title="Stump"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0093.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="94"
+                  title="Hay"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0094.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="95"
+                  title="Pumpkin"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0095.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="104"
+                  title="Barrel"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0104.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="105"
+                  title="Box"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0105.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="106"
+                  title="Well T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0106.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="107"
+                  title="Scarecrow"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0107.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="118"
+                  title="Well B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0118.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="119"
+                  title="Scarecrow B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0119.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="115"
+                  title="Bench L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0115.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="116"
+                  title="Bench M"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0116.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="117"
+                  title="Bench R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0117.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="127"
+                  title="Lantern"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0127.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="128"
+                  title="Basket"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0128.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="129"
+                  title="Pot"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0129.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="130"
+                  title="Sign"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0130.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="131"
+                  title="Crate"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0131.png" />
+                </button>
+              </div>
+            </details>
+
+            <details>
+              <summary>Castle</summary>
+              <div class="tile-grid">
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="96"
+                  title="Roof TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0096.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="97"
+                  title="Roof T"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0097.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="98"
+                  title="Roof TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0098.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="108"
+                  title="Wall L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0108.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="109"
+                  title="Wall"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0109.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="110"
+                  title="Wall R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0110.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="120"
+                  title="Roof BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0120.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="121"
+                  title="Roof B"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0121.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="122"
+                  title="Roof BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0122.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="99"
+                  title="Roof L"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0099.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="100"
+                  title="Roof M"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0100.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="101"
+                  title="Roof R"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0101.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="102"
+                  title="Sm Roof"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0102.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="103"
+                  title="Ladder"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0103.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="111"
+                  title="Gate TL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0111.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="112"
+                  title="Gate TR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0112.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="123"
+                  title="Gate BL"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0123.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="124"
+                  title="Gate BR"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0124.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="125"
+                  title="Window"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0125.png" />
+                </button>
+                <button
+                  type="button"
+                  class="tile-btn"
+                  data-tileid="126"
+                  title="Stone"
+                >
+                  <img src="phaserAssets/Assets/Tiles/tile_0126.png" />
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Hidden elements for layers (keeping for future use) -->
+    <div id="layer-tree" class="hidden"></div>
+    <div id="layer-context-menu" class="hidden">
+      <ul>
+        <li id="ctx-rename">✏️ Rename Layer</li>
+        <li id="ctx-delete">🗑️ Delete Layer</li>
+      </ul>
+    </div>
+    <div id="delete-modal" class="modal hidden">
+      <div class="modal-content">
+        <p>
+          How would you like to delete "<span id="modal-layer-name"></span>"?
+        </p>
+        <div class="modal-buttons">
+          <button id="btn-delete-only">Remove Layer Only</button>
+          <button id="btn-delete-with-assets">Remove Layer & Assets</button>
+          <button id="btn-delete-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

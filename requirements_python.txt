@@ -1,0 +1,15 @@
+# PEWTER MCP + Generator — Python Dependencies
+# Install with: pip install -r requirements_python.txt
+
+# Core AI / LLM
+google-genai        # Gemini provider (optional; not needed for OpenRouter)
+
+# Storage
+# sqlite3 is built into Python — no install needed
+
+# MCP server
+mcp                 # Model Context Protocol SDK (FastMCP)
+
+# Flask bridge (only needed if you use the HTTP API for the TS frontend)
+flask               # REST API bridge for the Vite/Phaser frontend
+flask-cors          # Allow Vite dev server (localhost:5173) to call Flask
